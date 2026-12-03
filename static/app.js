@@ -1899,8 +1899,36 @@ function initSettingsTabs() {
 }
 
 /* ── Init ────────────────────────────────────────────────── */
+// On a phone the sidebar is a drawer. Tapping the rail button for the page you're
+// on toggles it; tapping another mode goes there and lands with the drawer open.
+function initMobileSidebar() {
+  const mq = window.matchMedia("(max-width: 768px)");
+  const close = () => document.body.classList.remove("sidebar-open");
+  if (mq.matches && sessionStorage.getItem("tether-open-sidebar")) {
+    document.body.classList.add("sidebar-open");
+  }
+  sessionStorage.removeItem("tether-open-sidebar");
+  document.getElementById("sidebar-backdrop")?.addEventListener("click", close);
+  document.querySelectorAll(".rail-btn[data-mode]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      if (!mq.matches) return;
+      if (btn.classList.contains("active")) {
+        e.preventDefault();
+        document.body.classList.toggle("sidebar-open");
+      } else {
+        sessionStorage.setItem("tether-open-sidebar", "1");
+      }
+    });
+  });
+  // picking something in the drawer is a navigation or an action; get out of the way
+  document.getElementById("sidebar-cats")?.addEventListener("click", e => {
+    if (mq.matches && e.target.closest("a, .sidebar-cat-link")) close();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   lucide.createIcons();
+  initMobileSidebar();
   const sidebarReady = loadSidebarCats();
   initPictureDrop();
   // the Shortcut lands here after an upload, so the picture can be tagged

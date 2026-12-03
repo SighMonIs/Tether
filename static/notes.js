@@ -366,7 +366,7 @@ document.getElementById("note-edit-delete").addEventListener("click", async () =
   window.showNotesTag?.(tag, window.categoryPath?.(tag));
 });
 
-window.createNoteInCategory = () => createNote();
+window.createNoteInCategory = () => { document.body.classList.remove("sidebar-open"); return createNote(); };
 
 // a tag made from any picker joins the New note list, which the Edit note picker copies
 document.addEventListener("tether:tag-created", ({ detail: tag }) => {

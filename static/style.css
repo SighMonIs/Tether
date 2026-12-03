@@ -1843,7 +1843,28 @@ code {
 
 /* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .sidebar { display: none; }
+  /* the sidebar becomes a drawer beside the rail; the rail's mode buttons open it */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 52px;
+    width: min(300px, calc(100vw - 64px));
+    z-index: 70;
+    transform: translateX(calc(-100% - 52px));
+    transition: transform 0.18s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+  body.sidebar-open .sidebar { transform: none; }
+  .sidebar-resize-handle { display: none; }
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0 0 0 52px;
+    z-index: 60;
+    background: rgba(0, 0, 0, 0.45);
+  }
+  body.sidebar-open .sidebar-backdrop { display: block; }
   .main-content { padding: 0; max-width: 100%; }
   .search-pop { width: calc(100vw - 72px); }
 }
